@@ -21,7 +21,7 @@ labels: map-correction
 
 ## Does the machine twin agree?
 
-<!-- Check FlashyLabs/stack.json. If it carries the same error, say so — both need the fix. If it is already right, this repository is the stale one. -->
+<!-- Check 4-foundation/stack.json. If it carries the same error, say so — both need the fix. If it is already right, this repository is the stale one. -->
 
 - [ ] stack.json has the same error
 - [ ] stack.json is already correct

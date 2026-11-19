@@ -2,7 +2,7 @@
 //
 // Every repository the map names lives in ONE allowlist, here. The test reads
 // README.md and stack.md and fails on any repo name that is not in it — a
-// `github.com/FlashyLabs/<name>` link with a typo, a backticked token that
+// `github.com/<org>/<name>` link with a typo, a backticked token that
 // looks like a repo and is not one, a name that differs from the allowlist
 // only by case (`rites-network` for `Rites-Network`). It also fails on a repo
 // in the allowlist that the README never mentions, so the list cannot grow
@@ -20,7 +20,48 @@ import { dirname, join } from 'node:path';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (name) => readFileSync(join(ROOT, name), 'utf8');
 
-/** Every repository the map names, under github.com/FlashyLabs. Add here first. */
+/**
+ * Every repository's real, current GitHub org. FlashyLabs is retired — these
+ * were read from this account's actual GitHub access (list_repos), never
+ * guessed from memory or a public site, on 2026-11-19. The estate moved off
+ * one shared org onto several, so there is no single prefix to assert
+ * anymore; a repo added to REPOS below with no entry here fails the org
+ * check loudly instead of an org move going unnoticed the way this one did.
+ */
+export const KNOWN_ORG = {
+  web4: '4-foundation',
+  'stack.json': '4-foundation',
+  'flashyid-spec': '4-foundation',
+  flashyid: 'AgenteLabs',
+  agentgraph: '4-foundation',
+  therealm: 'AgenteLabs',
+  'intent-spec': 'Intentmesh-org',
+  intentmesh: 'Intentmesh-org',
+  magician: 'magician-network',
+  'Rites-Network': 'Rites-Network',
+  'agent-wellknown': '4-foundation',
+  'agent-dns': '4-foundation',
+  bastion: 'AgenteLabs',
+  aao: 'AgenteLabs',
+  flashyos: 'AgenteLabs',
+  'flashyos-spec': 'AgenteLabs',
+  'flashyos-tools': '4-foundation',
+  agentfile: 'AgenteLabs',
+  agentpay: '4-foundation',
+  'flashyos-wdk': 'AgenteLabs',
+  'flashy-rails': 'AgenteLabs',
+  'flashy-ledger': 'AgenteLabs',
+  'flashy-contracts': 'AgenteLabs',
+  chronicle: 'AgenteLabs',
+  'flashy-network': 'FlashyNetwork',
+  'conformance-kit': 'AgenteLabs',
+  'mesh-lint': 'AgenteLabs',
+  'flashy-infra': 'AgenteLabs',
+  'flashy-docs': '4-foundation',
+  'flashy-examples': '4-foundation',
+};
+
+/** Every repository the map names. Each lives under its KNOWN_ORG entry above — add both here. */
 export const REPOS = [
   // hub + twin
   'web4',
@@ -93,8 +134,16 @@ const LICENCE_LINE =
 
 const MAP_FILES = ['README.md', 'stack.md'];
 
+// Matches github.com/<any org>/<repo> and returns just the repo name, so
+// every test below that keys off repo identity (allowlist membership, case
+// collisions, planned-protocol checks) keeps working across an org move.
+// A separate test below checks that each repo's org is the KNOWN_ORG one.
 const linkedRepos = (text) =>
-  [...text.matchAll(/github\.com\/FlashyLabs\/([^\s)\/#"'`]+)/g)].map((m) => m[1]);
+  [...text.matchAll(/github\.com\/[A-Za-z0-9_.-]+\/([^\s)\/#"'`]+)/g)].map((m) => m[1]);
+
+// Matches github.com/<org>/<repo>, keeping both, for the org-identity check.
+const linkedRepoOrgs = (text) =>
+  [...text.matchAll(/github\.com\/([A-Za-z0-9_.-]+)\/([^\s)\/#"'`]+)/g)].map((m) => [m[1], m[2]]);
 
 // A backticked token with no slash and no whitespace: `flashyid`, `stack.json`,
 // `draft`. Contract ids (`intent/1`) and paths (`/.well-known/stack.json`)
@@ -113,11 +162,26 @@ test('the allowlist has no duplicates and no case-collisions', () => {
 for (const file of MAP_FILES) {
   const text = read(file);
 
-  test(`${file}: every github.com/FlashyLabs link names a repo in the allowlist`, () => {
+  test(`${file}: every github.com repo link names a repo in the allowlist`, () => {
     const seen = linkedRepos(text);
-    assert.ok(seen.length > 0, `${file} links no FlashyLabs repository`);
+    assert.ok(seen.length > 0, `${file} links no repository`);
     const unknown = seen.filter((r) => !REPOS.includes(r));
     assert.deepEqual(unknown, [], `unknown repo link(s) in ${file}: ${unknown.join(', ')}`);
+  });
+
+  test(`${file}: every repo link uses its real, current org — never the retired FlashyLabs`, () => {
+    // A prose mention that the org is retired is fine (and expected, in
+    // stack.md/ARCHITECTURE.md's own status line) — only a live link to it
+    // is the regression this test exists to catch.
+    assert.ok(!text.includes('github.com/FlashyLabs'), `${file} still links the retired FlashyLabs org`);
+    for (const [org, repoName] of linkedRepoOrgs(text)) {
+      if (!REPOS.includes(repoName)) continue; // not one of ours (e.g. flashyos.com, a non-repo link)
+      assert.equal(
+        org,
+        KNOWN_ORG[repoName],
+        `${file}: ${repoName} is linked under ${org}, but its known org is ${KNOWN_ORG[repoName]}`,
+      );
+    }
   });
 
   test(`${file}: every backticked repo-shaped token is a repo, planned, or known vocabulary`, () => {
