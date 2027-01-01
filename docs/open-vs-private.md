@@ -14,7 +14,7 @@ Conflating the three produces the two mistakes this file exists to prevent: call
 
 ## What goes public, and when
 
-A `*-spec` repository — today [flashyid-spec](https://github.com/AgenteLabs/flashyid-spec), [intent-spec](https://github.com/AgenteLabs/intent-spec), [flashyos-spec](https://github.com/AgenteLabs/flashyos-spec), and the spec-shaped repos [agentgraph](https://github.com/AgenteLabs/agentgraph), [agent-wellknown](https://github.com/AgenteLabs/agent-wellknown), [agent-dns](https://github.com/AgenteLabs/agent-dns) and [agentpay](https://github.com/AgenteLabs/agentpay) — goes public **at that protocol's launch**, which is the top rung of the ladder in [joining.md](joining.md): spec, dependency-free checker, wired into mesh-lint and conformance-kit, one independent adopter. Not before.
+A `*-spec` repository — today [flashyid-spec](https://github.com/4-foundation/flashyid-spec), [intent-spec](https://github.com/Intentmesh-org/intent-spec), [flashyos-spec](https://github.com/AgenteLabs/flashyos-spec), and the spec-shaped repos [agentgraph](https://github.com/4-foundation/agentgraph), [agent-wellknown](https://github.com/4-foundation/agent-wellknown), [agent-dns](https://github.com/4-foundation/agent-dns) and [agentpay](https://github.com/4-foundation/agentpay) — goes public **at that protocol's launch**, which is the top rung of the ladder in [joining.md](joining.md): spec, dependency-free checker, wired into mesh-lint and conformance-kit, one independent adopter. Not before.
 
 At launch, two things happen in this order:
 
@@ -27,7 +27,7 @@ The order is deliberate. A public repository with no register entry is readable 
 
 ## What stays private
 
-Implementations and services: [flashyid](https://github.com/AgenteLabs/flashyid), [intentmesh](https://github.com/AgenteLabs/intentmesh), [magician](https://github.com/AgenteLabs/magician), [Rites-Network](https://github.com/AgenteLabs/Rites-Network), [bastion](https://github.com/AgenteLabs/bastion), [aao](https://github.com/AgenteLabs/aao), [flashyos](https://github.com/AgenteLabs/flashyos), [flashyos-wdk](https://github.com/AgenteLabs/flashyos-wdk), [flashy-rails](https://github.com/AgenteLabs/flashy-rails), [flashy-ledger](https://github.com/AgenteLabs/flashy-ledger), [flashy-contracts](https://github.com/AgenteLabs/flashy-contracts). These stay private at every stage, including after the protocol they implement has launched.
+Implementations and services: [flashyid](https://github.com/AgenteLabs/flashyid), [intentmesh](https://github.com/Intentmesh-org/intentmesh), [magician](https://github.com/magician-network/magician), [Rites-Network](https://github.com/Rites-Network/Rites-Network), [bastion](https://github.com/AgenteLabs/bastion), [aao](https://github.com/AgenteLabs/aao), [flashyos](https://github.com/AgenteLabs/flashyos), [flashyos-wdk](https://github.com/AgenteLabs/flashyos-wdk), [flashy-rails](https://github.com/AgenteLabs/flashy-rails), [flashy-ledger](https://github.com/AgenteLabs/flashy-ledger), [flashy-contracts](https://github.com/AgenteLabs/flashy-contracts). These stay private at every stage, including after the protocol they implement has launched.
 
 Private is not a temporary state waiting for a reason to open. It is the answer to "which half is the business". An implementation may later be published for a reason somebody can name — but the default is never, and the map does not carry an "opening soon" status because that would be a promise about a decision not taken.
 

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REPOS } from './links.test.mjs';
+import { REPOS, KNOWN_ORG } from './links.test.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
@@ -56,14 +56,17 @@ test('the status line carries a date', () => {
 
 test('the licence line is the last line, exactly once', () => {
   const LICENCE_LINE =
-    'Licence: Apache-2.0, holder Flashy Labs. The estate licence register in flashyos `tools/estate-licences.mjs` is the authority; the full grant is in [LICENSE](LICENSE).';
+    'Licence: Apache-2.0, holder Agente Labs. The estate licence register in flashyos `tools/estate-licences.mjs` is the authority; the full grant is in [LICENSE](LICENSE).';
   assert.equal(readme.split(LICENCE_LINE).length - 1, 1, 'the licence line must appear exactly once');
   assert.equal(readme.trimEnd().split('\n').at(-1), LICENCE_LINE, 'the licence line must be last');
 });
 
-test('every FlashyLabs repo link in the README is in the allowlist', () => {
-  const linked = [...readme.matchAll(/github\.com\/AgenteLabs\/([^\s)\/#"'`]+)/g)].map((m) => m[1]);
+test('every repo link in the README is in the allowlist, under its real org', () => {
+  assert.ok(!readme.includes('github.com/FlashyLabs'), 'README still links the retired FlashyLabs org');
+  const linked = [...readme.matchAll(/github\.com\/([A-Za-z0-9_.-]+)\/([^\s)\/#"'`]+)/g)].map((m) => [m[1], m[2]]);
   assert.ok(linked.length > 0);
-  const unknown = linked.filter((r) => !REPOS.includes(r));
+  const unknown = linked.filter(([, r]) => !REPOS.includes(r)).map(([, r]) => r);
   assert.deepEqual(unknown, [], `README links repos not in the allowlist: ${unknown.join(', ')}`);
+  const wrongOrg = linked.filter(([org, r]) => REPOS.includes(r) && org !== KNOWN_ORG[r]);
+  assert.deepEqual(wrongOrg, [], `README links the wrong org: ${wrongOrg.map(([org, r]) => `${r}@${org}`).join(', ')}`);
 });

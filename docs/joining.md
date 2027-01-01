@@ -18,7 +18,7 @@ State the invariant as a refusal. "An agent should not make an intent public" is
 
 Name the well-known surface if there is one (`/.well-known/<name>.json`, or a DNS record), and say what a reader learns from it that the reader could not learn from the party itself — a surface that only restates self-description is a page and not a protocol.
 
-Put it in a repository named `<name>-spec` (or `<name>` when the repo is the spec, as [agentgraph](https://github.com/AgenteLabs/agentgraph) and [agentpay](https://github.com/AgenteLabs/agentpay) are). The repo is private at this rung and its status on the map is `draft`.
+Put it in a repository named `<name>-spec` (or `<name>` when the repo is the spec, as [agentgraph](https://github.com/4-foundation/agentgraph) and [agentpay](https://github.com/4-foundation/agentpay) are). The repo is private at this rung and its status on the map is `draft`.
 
 ## Rung 2 — the dependency-free checker
 
@@ -46,7 +46,7 @@ At this rung, the launch happens, in this order: the licence register in flashyo
 
 ## Rung 5 — the business
 
-Only now is it a business: an accountable owner, a licence entry, a row on the map whose status is no longer `draft`, and a product — private — that is the estate's own implementation. The status on the map records what the adopter conformed to and on what day, and the machine twin [stack.json](https://github.com/AgenteLabs/stack.json) carries the same.
+Only now is it a business: an accountable owner, a licence entry, a row on the map whose status is no longer `draft`, and a product — private — that is the estate's own implementation. The status on the map records what the adopter conformed to and on what day, and the machine twin [stack.json](https://github.com/4-foundation/stack.json) carries the same.
 
 ## What the ladder refuses
 

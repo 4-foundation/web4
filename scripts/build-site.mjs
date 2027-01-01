@@ -253,7 +253,7 @@ ${ringLinks}
 <a href="${prefix}.well-known/stack.json">/.well-known/stack.json</a> ·
 <a href="${linkTo(prefix, 'faq')}">FAQ</a> · <a href="${prefix}llms.txt">llms.txt</a><br>
 No repository on the map is public or launched today; a status is a measurement, not a promise.
-This site makes zero external requests. Licence: Apache-2.0, holder Flashy Labs, per the estate register in flashyos.</p>
+This site makes zero external requests. Licence: Apache-2.0, holder Agente Labs, per the estate register in flashyos.</p>
 </div></footer>
 </body>
 </html>
@@ -483,6 +483,8 @@ ${cfg.faq.map((f) => `<div class="rule"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p></
 # The human front door to the stack: the map, the principles, and how a protocol joins.
 # No repository on the map is public or launched today; this site makes zero external requests.
 
+Source: ${cfg.links.repo}
+
 ## Pages
 - ${canonicalFor('')} — the pitch and the nine-layer table, rendered from stack.json.
 - ${canonicalFor('stack')} — every layer, its question, its repositories and its status.
@@ -510,7 +512,7 @@ The machine twin is maintained at ${cfg.links.spec}; this repository is ${cfg.li
   // from, plus this org's directory/1 node — all from one source
   // (flashyos.roles.json), so they cannot disagree. "Committed is not served":
   // the authoritative check is `npx @flashyos/conformance <domain> --level 2`.
-  put(join('.well-known', 'flashyos.json'), handshakeJson());
+  put(join('.well-known', 'flashyos.json'), handshakeJson(undefined, { source: cfg.links.repo }));
   put(join('.well-known', 'flashyos-charter.json'), charterJson());
   written.push('.well-known/flashyos.json', '.well-known/flashyos-charter.json');
 

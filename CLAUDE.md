@@ -8,11 +8,11 @@ The map of the Web 4 stack (`README.md`, `stack.md`, `ARCHITECTURE.md`), the est
 
 **The nine-layer table is rendered from data, never typed.** The site's table is read from the `.well-known/stack.json` copy this repository serves, so the page and the machine twin cannot disagree.
 
-**The machine twin is stack.json, and it lives elsewhere.** `FlashyLabs/stack.json`, served at `/.well-known/stack.json`, is the machine-readable form of the table. This repository links to it and serves a byte-identical copy; it never grows a second copy of that data.
+**The machine twin is stack.json, and it lives elsewhere.** `4-foundation/stack.json`, served at `/.well-known/stack.json`, is the machine-readable form of the table. This repository links to it and serves a byte-identical copy; it never grows a second copy of that data.
 
 **Statuses are honest and per-repo.** Every row in the stack table carries the status of that repo on the date in the README's status line — `draft`, `private`, `private-intended` or `planned`. No repo on the map is public or launched today, and the map never says one is until the estate licence register in flashyos has opened it and an independent adopter is named (`docs/joining.md`). "Nearly" is not a status. When a status moves, change the date on the status line in the same commit.
 
-**Repo names are a test, not a habit.** `test/links.test.mjs` holds the single allowlist of every repository the map names, checks every `github.com/FlashyLabs/<name>` link and every backticked repo token in `README.md` and `stack.md` against it, and checks the README ends on the exact licence line. Adding a repo to the map means adding it to the allowlist in the same commit; a typo fails `npm test`.
+**Repo names are a test, not a habit.** `test/links.test.mjs` holds the single allowlist of every repository the map names, checks every `github.com/<org>/<name>` link against each repo's real org and every backticked repo token in `README.md` and `stack.md` against it, and checks the README ends on the exact licence line. Adding a repo to the map means adding it to the allowlist in the same commit; a typo fails `npm test`.
 
 **No fabricated numbers.** No adoption claims, no counts of organisations or agents, no "millions". A figure appears here only when a named repository measures it and this file can say which.
 
@@ -28,11 +28,11 @@ There is no framework and no dependency. `package.json` has no `dependencies` ke
 
 ## Vendored files — re-vendor, never hand-edit
 
-`vendor-stack.mjs` (the `web4/1` checker), `schema/site-config-1.json`, `brand/`, and `estate-ring.json` are byte-identical copies from their canonical sources (`FlashyLabs/stack.json`, flashyos). Each carries a drift test that reports **unknown, never pass**, when the source checkout is absent. `estate-ring.json` is the live estate ring the footer links, vendored from `flashyos/apps/marketing/src/lib/estateRing.ts`; `test/estate-ring.test.mjs` compares it row-for-row against that source. Regenerate a vendored file from its source — never hand-edit it.
+`vendor-stack.mjs` (the `web4/1` checker), `schema/site-config-1.json`, `brand/`, and `estate-ring.json` are byte-identical copies from their canonical sources (`4-foundation/stack.json`, flashyos). Each carries a drift test that reports **unknown, never pass**, when the source checkout is absent. `estate-ring.json` is the live estate ring the footer links, vendored from `flashyos/apps/marketing/src/lib/estateRing.ts`; `test/estate-ring.test.mjs` compares it row-for-row against that source. Regenerate a vendored file from its source — never hand-edit it.
 
 ## Editing the map
 
-- A new layer or repo: add the row to `README.md` and `stack.md`, the depth to `ARCHITECTURE.md`, the name to the allowlist in `test/links.test.mjs`, and bump the date on the status line. Then file the same change against `FlashyLabs/stack.json`, and re-copy `.well-known/stack.json`.
+- A new layer or repo: add the row to `README.md` and `stack.md`, the depth to `ARCHITECTURE.md`, the name to the allowlist in `test/links.test.mjs`, and bump the date on the status line. Then file the same change against `4-foundation/stack.json`, and re-copy `.well-known/stack.json`.
 - A status change: same date bump, same twin update. Never `public` or `launched` unless the register and the adopter exist.
 - A correction: `.github/ISSUE_TEMPLATE/map_correction.md` is the form. It asks what the map says, what is true, and how you know.
 - Anything that changes what a page renders (the map, the config, the ring, the brand): rebuild `site/` in the same commit, and do not carry `[skip ci]` / `[vercel skip]`.
@@ -47,7 +47,7 @@ There is no framework and no dependency. `package.json` has no `dependencies` ke
 
 **No secret in a file, a repo, or an artifact.** Secret Manager only.
 
-**The licence is declared once**, in `tools/estate-licences.mjs` in flashyos — the authority. It opened this repository as Apache-2.0 (holder Flashy Labs); the committed `LICENSE` and the `package.json` `license` field reflect that decision, they do not make it.
+**The licence is declared once**, in `tools/estate-licences.mjs` in flashyos — the authority. It opened this repository as Apache-2.0 (holder Agente Labs); the committed `LICENSE` and the `package.json` `license` field reflect that decision, they do not make it.
 
 **A generated file is regenerated, never hand-edited.**
 

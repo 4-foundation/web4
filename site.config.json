@@ -55,8 +55,8 @@
     }
   ],
   "links": {
-    "hub": "https://github.com/AgenteLabs/web4",
-    "spec": "https://github.com/AgenteLabs/stack.json",
-    "repo": "https://github.com/AgenteLabs/web4"
+    "hub": "https://github.com/4-foundation/web4",
+    "spec": "https://github.com/4-foundation/stack.json",
+    "repo": "https://github.com/4-foundation/web4"
   }
 }
